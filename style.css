@@ -1,0 +1,247 @@
+:root {
+  --bg: #f4f5f9;
+  --bg-grad: #e6e8f5;
+  --card: #ffffff;
+  --texto: #15161c;
+  --texto-suave: #4a4d5a;
+  --borda: rgba(20, 22, 40, 0.08);
+  --destaque: #4338ca;
+  --foco: #4338ca;
+  --sombra: 0 1px 2px rgba(20, 22, 40, 0.06), 0 4px 14px rgba(20, 22, 40, 0.06);
+  --sombra-hover: 0 2px 4px rgba(20, 22, 40, 0.08), 0 10px 28px rgba(20, 22, 40, 0.12);
+  --raio: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101117;
+    --bg-grad: #191b28;
+    --card: #1c1e29;
+    --texto: #f1f2f6;
+    --texto-suave: #b4b7c6;
+    --borda: rgba(255, 255, 255, 0.08);
+    --destaque: #a5b4fc;
+    --foco: #a5b4fc;
+    --sombra: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.3);
+    --sombra-hover: 0 2px 4px rgba(0, 0, 0, 0.45), 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--texto);
+  background: linear-gradient(180deg, var(--bg-grad), var(--bg) 360px) fixed;
+  background-color: var(--bg);
+}
+
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 48px 20px 32px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- Perfil ---------- */
+.perfil {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.perfil__foto {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--card);
+  box-shadow: var(--sombra);
+  background: var(--card);
+}
+
+.perfil__nome {
+  margin: 14px 0 4px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.perfil__bio {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.975rem;
+}
+
+/* ---------- Cards ---------- */
+main {
+  flex: 1;
+}
+
+.projetos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  animation: entrada 0.45s ease both;
+  animation-delay: var(--atraso, 0ms);
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-hover);
+}
+
+.card__link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--raio);
+}
+
+/* Estica a área clicável do link principal sobre todo o card */
+.card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--raio);
+}
+
+.card--com-codigo .card__link {
+  padding-right: 72px;
+}
+
+.card__icone {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.card__texto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card__nome {
+  font-weight: 650;
+  font-size: 1.05rem;
+}
+
+.card__descricao {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+
+.card__codigo {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 12px;
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+  text-decoration: none;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.card__codigo:hover {
+  color: var(--destaque);
+  text-decoration: underline;
+}
+
+/* ---------- Foco ---------- */
+a:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+.card__link:focus-visible {
+  outline: none;
+}
+
+.card__link:focus-visible::after {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rodape a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.rodape a:hover {
+  color: var(--destaque);
+}
+
+.aviso {
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+/* ---------- Animação ---------- */
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+    transition: none;
+  }
+  .card:hover,
+  .card:focus-within {
+    transform: none;
+  }
+}
