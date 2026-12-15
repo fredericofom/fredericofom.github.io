@@ -3,14 +3,6 @@
 // Projetos com url "TODO" não aparecem na página.
 const projetos = [
   {
-    nome: "Projeto Motores",
-    descricao: "TODO",
-    icone: "⚙️",
-    url: "TODO",
-    repo: "https://github.com/fredericofom/projeto-motores",
-    repoPublico: false
-  },
-  {
     nome: "Histórico de Exames",
     descricao: "Histórico pessoal de exames, com acesso pela conta Google.",
     icone: "🩺",
